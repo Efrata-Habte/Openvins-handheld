@@ -6,6 +6,9 @@ import sys
 import cv2
 import numpy as np
 
+if len(sys.argv) < 2:
+    sys.exit("Usage: python3 calibrate.py data.mov [FRAME_STEP]")
+
 PATTERN = (9, 6)
 STEP = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 obj = np.zeros((PATTERN[0] * PATTERN[1], 3), np.float32)
@@ -30,6 +33,7 @@ while True:
         objs.append(obj)
         pts.append(c)
 
+cap.release()
 print(f"board found in {len(pts)} views")
 assert len(pts) >= 10, "too few views: record again, slower and better lit"
 # drop the worst views over three rounds, keeping k3 fixed at zero
