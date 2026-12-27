@@ -13,6 +13,9 @@ from sensor_msgs.msg import Image, Imu
 SIZE = (640, 480)   # from 1920x1440, so intrinsics scale by 1/3
 KEEP = 2
 
+if len(sys.argv) < 3:
+    sys.exit("Usage: python3 rec_to_bag.py RECORDING_FOLDER OUTPUT_BAG")
+
 src, out = sys.argv[1], sys.argv[2]
 gyro, accel, frame_times = {}, {}, {}
 with open(f"{src}/data.jsonl") as f:
@@ -72,4 +75,5 @@ while True:
         written += 1
     index += 1
 
+cap.release()
 print(f"IMU messages: {len(times)}, images: {written}, video frames: {index}")
