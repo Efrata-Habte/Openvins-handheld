@@ -22,6 +22,13 @@ load_openvins() {
   source "$OV_WS/install/setup.bash"
 }
 
+# OpenVINS can ignore a normal stop, so force it if it is still there after 2 s
+stop_old_runs() {
+  pkill -f run_subscribe_msckf; pkill -x rviz2; pkill -f "ros2 bag play"
+  sleep 2
+  pkill -9 -f run_subscribe_msckf; pkill -9 -x rviz2
+}
+
 # use the existing screen; start a virtual desktop (noVNC, port 6080) only if there is none
 start_display() {
   export LIBGL_ALWAYS_SOFTWARE=1
