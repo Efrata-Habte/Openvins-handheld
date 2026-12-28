@@ -1,5 +1,6 @@
 # raw recording and bags: too large for GitHub (100 MB limit)
 /data/
+/calibration video/
 *.db3
 *.mcap
 
