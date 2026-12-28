@@ -1,0 +1,7 @@
+# raw recording and bags: too large for GitHub (100 MB limit)
+/data/
+*.db3
+*.mcap
+
+*:Zone.Identifier
+__pycache__/
