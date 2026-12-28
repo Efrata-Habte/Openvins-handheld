@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Camera intrinsics from a video of a chessboard with 9x6 inner corners.
-Usage: python3 calibrate.py data.mov
+Usage: python3 calibrate.py data.mov [FRAME_STEP]   (default 20; 60 is much faster)
 """
 import sys
 import cv2
 import numpy as np
 
 PATTERN = (9, 6)
+STEP = int(sys.argv[2]) if len(sys.argv) > 2 else 20
 obj = np.zeros((PATTERN[0] * PATTERN[1], 3), np.float32)
 obj[:, :2] = np.mgrid[0:PATTERN[0], 0:PATTERN[1]].T.reshape(-1, 2)
 
@@ -18,7 +19,7 @@ while True:
     if not ok:
         break
     index += 1
-    if index % 20:
+    if index % STEP:
         continue
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     size = gray.shape[::-1]

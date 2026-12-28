@@ -1,0 +1,6 @@
+board found in 61 views
+views used: 36
+image size (1920, 1440), reprojection error 0.274 px
+full size: fx=1645.82 fy=1646.44 cx=968.31 cy=722.68
+640x480:   fx=548.61 fy=548.81 cx=322.77 cy=240.89
+distortion k1 k2 p1 p2 k3: [0.30986, -1.52737, 0.00197, 0.00212, 0.0]
