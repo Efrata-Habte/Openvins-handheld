@@ -27,6 +27,11 @@ try:
     rclpy.spin(node)
 except KeyboardInterrupt:
     pass
+finally:
+    out.close()
+    node.destroy_node()
+    if rclpy.ok():
+        rclpy.shutdown()
 if first:
     print(f"path length {length:.2f} m, end-point error {math.dist(first, last):.3f} m")
 else:
